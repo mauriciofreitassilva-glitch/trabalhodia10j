@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Blog Tech</title>
+    <style>
+        /* --- ESTILIZAÇÃO DO LAYOUT --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+
+        header {
+            background-color: #0056b3;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* O display: flex foi movido para o article para alinhar a imagem e o texto de cada post */
+        article {
+            display: flex;
+            background-color: white;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            gap: 20px;
+            align-items: center;
+        }
+
+        article img {
+            max-width: 150px;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .artigo-autor {
+            color: #666;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        button {
+            background: #eee;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        button span {
+            margin-left: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Meu blog tech</h1>
+        <p>Vou compartilhar conhecimentos sobre tecnologia e programação.</p>
+    </header>
+
+    <main>
+        <article>
+            <img src="imagem-blog.png" alt="Logotipo conceitual de tecnologia e educacao: um livro aberto de onde emerge um cérebro digital brilhante, cercado por ícones de Wi‑Fi, circuitos e lâmpada de ideia. Cores em tons de azul e branco.">
+            <div>
+                <h2>Meu primeiro post</h2>
+                <p class="artigo-autor">Por: Marcelo Paludetto</p>
+                <p>Boas-vindas ao meu novo blog! Aqui vou compartilhar dicas de programação e curiosidades da área de tecnologia.</p>
+                <button class="btn-reacao">❤️<span>0</span></button>
+                <button class="btn-reacao">👍<span>0</span></button>
+            </div>
+        </article>
+
+        <article>
+            <img src="imagem-blog.png" alt="Logotipo conceitual de tecnologia e educacao: um livro aberto de onde emerge um cérebro digital brilhante, cercado por ícones de Wi‑Fi, circuitos e lâmpada de ideia. Cores em tons de azul e branco.">
+            <div>
+                <h2>Descobrindo o Mundo do Desenvolvimento</h2>
+                <p class="artigo-autor">Por: Marcelo Paludetto</p>
+                <p>Criar projetos práticos é a melhor forma de fixar o aprendizado em lógica de programação e HTML/CSS!</p>
+                <button class="btn-reacao">❤️<span>0</span></button>
+                <button class="btn-reacao">👍<span>0</span></button>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        // Seleciona todos os botões de reação da página
+        const botoes = document.querySelectorAll(".btn-reacao");
+
+        // Para cada botão, aplicamos a regra de clique individual
+        botoes.forEach(function (botao) {
+            // Cada botão tem seu próprio controle para saber se já foi clicado
+            let curtiu = false;
+
+            botao.addEventListener("click", function () {
+                let texto = botao.querySelector("span");
+
+                if (curtiu === false) {
+                    texto.textContent++;  // Soma 1 curtida
+                    curtiu = true;        // Altera o estado para "já curtiu"
+                } else {
+                    texto.textContent--;  // Subtrai 1 curtida (desfazer)
+                    curtiu = false;       // Retorna o estado para "não curtiu"
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
